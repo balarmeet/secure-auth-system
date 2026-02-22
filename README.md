@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# secure-auth-system
 
-## Getting Started
+A minimal Next.js + NextAuth + Prisma example demonstrating credentials-based authentication with a local SQLite database. Useful as a small portfolio project to showcase full-stack auth flows.
 
-First, run the development server:
+## Features
+
+- Next.js (App Router)
+- next-auth Credentials provider (JWT sessions)
+- Prisma ORM with SQLite (local `dev.db`)
+- Simple register/login pages and protected dashboard
+- Toast notifications via `react-hot-toast`
+
+## Requirements
+
+- Node.js 18+ (Node 20 used in development)
+- npm
+
+## Environment
+
+Create a `.env` file in the project root with these variables (example):
+
+```
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_SECRET="a-strong-random-secret"
+NEXTAUTH_URL="http://localhost:3000"
+```
+
+Adjust `DATABASE_URL` if you plan to use Postgres or another provider.
+
+## Setup (local)
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Generate Prisma client and push schema to the local database
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+This will create `dev.db` (SQLite) and generate the Prisma client.
+
+3. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 — register a new user (via `/register`), then sign in via `/login`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Notes and troubleshooting
 
-To learn more about Next.js, take a look at the following resources:
+- Prisma: This project pins `prisma` and `@prisma/client` to v6.18.0. If you change Prisma versions, re-run `npx prisma generate`.
+- If you switch to Postgres, update `DATABASE_URL` and run migrations or `prisma db push` as appropriate.
+- `dev.db` is not tracked by git (recommended). If you accidentally commit it, remove it and add it to `.gitignore`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How to test auth flows
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Register: `POST /api/register` with JSON `{ "email": "me@example.com", "password": "secret" }` (the site has a form at `/register`).
+- Login: Use the login page or `next-auth` signIn with provider `credentials`.
+- Protected pages: `/dashboard` demonstrates a protected view.
 
-## Deploy on Vercel
+## Suggestions for polishing for job applications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Add a short `README` demo GIF or screenshots.
+- Add GitHub Actions to run `npm ci`, `npx tsc --noEmit`, and `npm run build` on push/PR.
+- Add unit / integration tests for API routes.
+- Add code comments where business logic lives (`src/app/api/*`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+If you want, I can also add a basic GitHub Actions CI workflow and a short demo screenshot to this README. Let me know which you'd prefer next.
